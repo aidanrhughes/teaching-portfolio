@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me | Aidan R. Hughes</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,700&amp;display=swap">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <nav aria-label="Portfolio">
+    <a href="../home/">Home</a>
+    <a href="../teaching-statement/">Teaching<br>Statement</a>
+    <a href="../curriculum-vitae/">Curriculum<br>Vitae</a>
+    <a href="../sample-lesson-plans/">Sample<br>Lesson Plans</a>
+    <a href="../student-testimonies/">Student<br>Testimonies</a>
+    <a href="../research-interests/">Research<br>Interests</a>
+    <a href="../about-me/" aria-current="page">About Me</a>
+  </nav>
+  <main id="content" class="about-me">
+    <div class="document">
+      <header><h1>About Me</h1></header>
+      <!-- Add your About Me content here. -->
+    </div>
+  </main>
+  <script>
+    // Allow a downloaded copy to work when opened directly from disk.
+    if (location.protocol === 'file:') {
+      for (const link of document.querySelectorAll('nav a')) {
+        link.href += 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

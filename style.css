@@ -1,0 +1,106 @@
+:root {
+  --page: #adc497;
+  --sidebar: #687f54;
+  --hover: #8ba276;
+  --ink: #393a25;
+  --outline: #59694c;
+  --panel: #c8cfb5;
+  --spine: #314522;
+  --display: "Inknut Antiqua", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.76% minmax(0, 1fr) clamp(13rem, 22.6vw, 24rem);
+  background: var(--page);
+  color: var(--ink);
+  font: 400 clamp(1.1rem, 1.86vw, 1.65rem)/1.37 Switzer, Arial, sans-serif;
+}
+body::before { content: ""; background: var(--spine); }
+main {
+  grid-column: 2;
+  grid-row: 1;
+  padding: min(3.05vw, 3.5rem) 10.5% 5rem 5.7%;
+  min-width: 0;
+}
+.document { max-width: 59rem; margin-inline: auto; }
+header {
+  border: 3px solid var(--outline);
+  padding: 1.4% 2.6%;
+}
+h1 {
+  font: 400 clamp(2rem, 4.1vw, 4.5rem)/1.4 var(--display);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.home h1 { font-size: min(5.1vw, 4.8rem); }
+address, h2 { font-size: clamp(1rem, 1.56vw, 1.5rem); }
+address { font-style: normal; margin-top: .3em; }
+address a { text-decoration: none; color: inherit; }
+address a:hover { text-decoration: underline; }
+.introduction { margin: 4.6% 2% 4.1%; }
+.fellowships {
+  list-style: none;
+  border-top: 3px solid var(--outline);
+  margin: 0;
+  padding: 3.8% 0 0;
+  display: grid;
+  gap: min(2.1vw, 2rem);
+}
+.fellowships li {
+  background: var(--panel);
+  border: 3px solid var(--outline);
+  border-radius: clamp(1.25rem, 2.8vw, 2.7rem);
+  min-height: clamp(7rem, 10.9vw, 11rem);
+  padding: 1.5% 3.6%;
+}
+h2 { margin: 0; font-weight: 700; }
+nav {
+  grid-column: 3;
+  grid-row: 1;
+  background: var(--sidebar);
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding-block: min(4.3vw, 5.6vh);
+  font: 400 clamp(1.35rem, min(2.4vw, 3.2vh), 2.4rem)/1.21 var(--display);
+}
+nav a {
+  display: block;
+  text-align: center;
+  padding: min(1.72vw, 2.25vh) .3em;
+  min-height: 2.9em;
+  align-content: center;
+  color: var(--page);
+  text-decoration: none;
+}
+nav a:hover, nav a:focus-visible {
+  background: var(--hover);
+  background: color-mix(in srgb, var(--page), var(--sidebar));
+  color: var(--ink);
+}
+nav a[aria-current] { background: var(--page); color: var(--ink); }
+nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+.skip { position: absolute; left: -100vw; }
+.skip:focus { left: 0; z-index: 1; background: white; padding: .5rem; }
+@media (max-width: 48rem) {
+  body { display: block; border-left: .4rem solid var(--spine); min-height: 100vh; }
+  nav {
+    position: static;
+    height: auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  nav a { padding: .7rem .25rem; }
+  main { padding: 1.25rem 4%; }
+  header { padding: .85rem; }
+  h1, .home h1 { font-size: min(6.9vw, 2.6rem); }
+  .fellowships li { padding: 1rem; }
+}
