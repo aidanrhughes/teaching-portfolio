@@ -1,11 +1,13 @@
 :root {
-  --page: #adc497;
-  --sidebar: #687f54;
-  --hover: #8ba276;
-  --ink: #393a25;
+  --page: #ecefe3;
+  --active: #acc597;
+  --label: #b0c59e;
+  --sidebar: #677f53;
+  --hover: #8aa275;
+  --ink: #373822;
   --outline: #59694c;
-  --panel: #c8cfb5;
-  --spine: #314522;
+  --panel: #cad9be;
+  --spine: var(--sidebar);
   --display: "Inknut Antiqua", Georgia, serif;
 }
 * { box-sizing: border-box; }
@@ -26,8 +28,7 @@ main {
 }
 .document { max-width: 59rem; margin-inline: auto; }
 header {
-  border: 3px solid var(--outline);
-  padding: 1.4% 2.6%;
+  padding: 1.8% 3%;
 }
 h1 {
   font: 400 clamp(2rem, 4.1vw, 4.5rem)/1.4 var(--display);
@@ -40,21 +41,29 @@ address { font-style: normal; margin-top: .3em; }
 address a { text-decoration: none; color: inherit; }
 address a:hover { text-decoration: underline; }
 .introduction { margin: 4.6% 2% 4.1%; }
-.fellowships {
+.experience {
   list-style: none;
   border-top: 3px solid var(--outline);
   margin: 0;
-  padding: 3.8% 0 0;
+  padding: 4% .3% 0;
   display: grid;
-  gap: min(2.1vw, 2rem);
+  gap: clamp(.95rem, 1.25vw, 1.25rem);
+  font-size: clamp(1rem, 1.44vw, 1.3rem);
+  line-height: 1.32;
 }
-.fellowships li {
+.experience li {
   background: var(--panel);
-  border: 3px solid var(--outline);
-  border-radius: clamp(1.25rem, 2.8vw, 2.7rem);
-  min-height: clamp(7rem, 10.9vw, 11rem);
-  padding: 1.5% 3.6%;
+  box-shadow: 3px 3px 1px rgb(0 0 0 / 48%);
+  border-radius: 2.4em;
+  padding: .8em 5.4%;
+  overflow-wrap: anywhere;
 }
+.experience li.expanded {
+  border-radius: 3.7em;
+  padding-block: 1.45em;
+}
+.experience h2 { font-size: inherit; }
+.experience p { margin: 0; }
 h2 { margin: 0; font-weight: 700; }
 nav {
   grid-column: 3;
@@ -75,15 +84,15 @@ nav a {
   padding: min(1.72vw, 2.25vh) .3em;
   min-height: 2.9em;
   align-content: center;
-  color: var(--page);
+  color: var(--label);
   text-decoration: none;
 }
 nav a:hover, nav a:focus-visible {
   background: var(--hover);
-  background: color-mix(in srgb, var(--page), var(--sidebar));
+  background: color-mix(in srgb, var(--active), var(--sidebar));
   color: var(--ink);
 }
-nav a[aria-current] { background: var(--page); color: var(--ink); }
+nav a[aria-current] { background: var(--active); color: var(--ink); }
 nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
 .skip { position: absolute; left: -100vw; }
 .skip:focus { left: 0; z-index: 1; background: white; padding: .5rem; }
@@ -102,5 +111,5 @@ nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
   main { padding: 1.25rem 4%; }
   header { padding: .85rem; }
   h1, .home h1 { font-size: min(6.9vw, 2.6rem); }
-  .fellowships li { padding: 1rem; }
+  .experience li, .experience li.expanded { padding: 1.25rem; border-radius: 1.6rem; }
 }
